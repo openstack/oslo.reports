@@ -1,0 +1,11 @@
+---
+features:
+  - |
+    ``GuruMeditation.setup_autorun()`` now accepts an
+    ``importlib.metadata.Distribution`` for ``version``, e.g.
+    ``importlib.metadata.distribution('myproject')``, reporting its name as
+    the ``product`` and its version as the ``version``. This removes the
+    need for a pbr-based version module providing ``vendor_string()``,
+    ``product_string()`` and ``version_string_with_package()``. Such modules
+    remain supported and are still the way to report a ``vendor`` or a
+    distro package suffix.

@@ -13,6 +13,7 @@
 #    License for the specific language governing permissions and limitations
 #    under the License.
 
+import importlib.metadata
 import threading
 from unittest import mock
 
@@ -163,3 +164,12 @@ class TestOpenstackGenerators(base.BaseTestCase):
 
         target_str = 'product = None\nvendor = None\nversion = 13.0.0'
         self.assertEqual(target_str, str(model))
+
+    def test_package_report_generator_with_installed_distribution(self):
+        dist = importlib.metadata.distribution('oslo.reports')
+
+        model = os_pgen.PackageReportGenerator(dist)()
+
+        self.assertIsNone(model['vendor'])
+        self.assertEqual('oslo.reports', model['product'])
+        self.assertEqual(dist.version, model['version'])

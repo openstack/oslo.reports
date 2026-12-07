@@ -18,18 +18,34 @@ To use oslo.reports in a project, you need to add the following call to
 :py:func:`~oslo_reports.TextGuruMeditation.setup_autorun` somewhere really
 early in the startup sequence of the process::
 
+    import importlib.metadata
+
     from oslo_reports import guru_meditation_report as gmr
 
-    gmr.TextGuruMeditation.setup_autorun(version='13.0.0')
+    gmr.TextGuruMeditation.setup_autorun(
+        version=importlib.metadata.distribution('myproject')
+    )
 
 The ``version`` parameter describes the component itself and is used to
 populate the ``Package`` section of the report. It may be one of:
 
+* an :class:`importlib.metadata.Distribution` (recommended). The product is
+  taken from the distribution name and the version from the distribution
+  version. Packaging metadata has no notion of a vendor, so the vendor is
+  reported as ``None``.
 * a plain version string, e.g. ``'13.0.0'``. Only the version is reported.
 * an object providing any of the ``vendor_string()``, ``product_string()``
   and ``version_string_with_package()`` methods, as historically provided by
   the ``version`` modules of projects such as Nova. Use this if you need to
   report a vendor or a distro package suffix.
+
+.. note::
+
+   :func:`importlib.metadata.distribution` raises
+   :exc:`importlib.metadata.PackageNotFoundError` if the project is not
+   installed, for example when running from a source checkout without
+   ``pip install -e``. Install the project, or catch the exception and fall
+   back to a version string, if that needs to work.
 
 To trigger the report to be generated::
 

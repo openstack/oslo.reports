@@ -20,6 +20,7 @@ generators for generating the model in
 :mod:`oslo_reports.models.version`.
 """
 
+import importlib.metadata
 from typing import Any
 
 from oslo_reports.models import version as vm
@@ -32,8 +33,12 @@ class PackageReportGenerator:
     :class:`oslo_reports.models.version.PackageModel`,
     extracting data from the given version object.
 
-    The version object may be either:
+    The version object may be any of:
 
+    * an :class:`importlib.metadata.Distribution`, e.g. the result of
+      ``importlib.metadata.distribution('nova')``. The product and version
+      are taken from the distribution's name and version. Packaging
+      metadata has no notion of a vendor, so the vendor is ``None``.
     * a :class:`str`, which is used as the version.
     * an object following the general format defined in Nova's version
       information (i.e. providing any of the methods ``vendor_string``,
@@ -46,6 +51,11 @@ class PackageReportGenerator:
         self.version_obj = version_obj
 
     def __call__(self) -> vm.PackageModel:
+        if isinstance(self.version_obj, importlib.metadata.Distribution):
+            return vm.PackageModel(
+                None, self.version_obj.name, self.version_obj.version
+            )
+
         if isinstance(self.version_obj, str):
             return vm.PackageModel(None, None, self.version_obj)
 

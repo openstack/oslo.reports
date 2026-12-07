@@ -21,7 +21,9 @@ This can be used in the OpenStack command definition files.
 For example, in a nova command module (under nova/cmd):
 
 .. code-block:: python
-   :emphasize-lines: 8,9,10
+   :emphasize-lines: 19,20,21,22,23,24
+
+   import importlib.metadata
 
    from oslo_config import cfg
    from oslo_log import log as oslo_logging
@@ -42,7 +44,9 @@ For example, in a nova command module (under nova/cmd):
        gmr.TextGuruMeditation.register_section(
            'Some Special Section', special_section_generator
        )
-       gmr.TextGuruMeditation.setup_autorun(version_object, conf=CONF)
+       gmr.TextGuruMeditation.setup_autorun(
+           importlib.metadata.distribution('myapp'), conf=CONF
+       )
 
        server = service.Service.create(
            binary='some-service', topic=CONF.some_service_topic
@@ -160,9 +164,10 @@ class GuruMeditation(BasicReport):
         is received. It can also use file modification events instead of
         signals.
 
-        :param version: the version object for the current product: a
-            version string, or an object providing ``vendor_string()``,
-            ``product_string()`` and/or ``version_string_with_package()``
+        :param version: the version object for the current product: an
+            :class:`importlib.metadata.Distribution`, a version string, or
+            an object providing ``vendor_string()``, ``product_string()``
+            and/or ``version_string_with_package()``
         :param service_name: this program name used to construct logfile name
         :param logdir: path to a log directory where to create a file
         :param signum: the signal to associate with running the report
