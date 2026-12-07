@@ -160,7 +160,9 @@ class GuruMeditation(BasicReport):
         is received. It can also use file modification events instead of
         signals.
 
-        :param version: the version object for the current product
+        :param version: the version object for the current product: a
+            version string, or an object providing ``vendor_string()``,
+            ``product_string()`` and/or ``version_string_with_package()``
         :param service_name: this program name used to construct logfile name
         :param logdir: path to a log directory where to create a file
         :param signum: the signal to associate with running the report

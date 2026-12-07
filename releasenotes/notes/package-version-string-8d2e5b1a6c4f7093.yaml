@@ -1,0 +1,10 @@
+---
+fixes:
+  - |
+    ``GuruMeditation.setup_autorun()`` now accepts a plain version string for
+    ``version``, e.g. ``setup_autorun(version='13.0.0')``, as shown in the
+    usage documentation. Previously only objects providing
+    ``vendor_string()``, ``product_string()`` and
+    ``version_string_with_package()`` were understood, so a string resulted
+    in ``vendor``, ``product`` and ``version`` all being reported as
+    ``None``. The string is now reported as the version.

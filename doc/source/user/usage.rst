@@ -22,7 +22,14 @@ early in the startup sequence of the process::
 
     gmr.TextGuruMeditation.setup_autorun(version='13.0.0')
 
-Note that the version parameter is the version of the component itself.
+The ``version`` parameter describes the component itself and is used to
+populate the ``Package`` section of the report. It may be one of:
+
+* a plain version string, e.g. ``'13.0.0'``. Only the version is reported.
+* an object providing any of the ``vendor_string()``, ``product_string()``
+  and ``version_string_with_package()`` methods, as historically provided by
+  the ``version`` modules of projects such as Nova. Use this if you need to
+  report a vendor or a distro package suffix.
 
 To trigger the report to be generated::
 

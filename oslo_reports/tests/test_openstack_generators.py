@@ -156,3 +156,10 @@ class TestOpenstackGenerators(base.BaseTestCase):
 
         target_str = 'product = Sharp Cheddar\nvendor = None\nversion = 1.0.0'
         self.assertEqual(target_str, str(model))
+
+    def test_package_report_generator_with_string(self):
+        model = os_pgen.PackageReportGenerator('13.0.0')()
+        model.set_current_view_type('text')
+
+        target_str = 'product = None\nvendor = None\nversion = 13.0.0'
+        self.assertEqual(target_str, str(model))

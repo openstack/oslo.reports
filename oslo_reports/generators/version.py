@@ -30,18 +30,25 @@ class PackageReportGenerator:
 
     This generator returns
     :class:`oslo_reports.models.version.PackageModel`,
-    extracting data from the given version object, which should follow
-    the general format defined in Nova's version information (i.e. it
-    should contain the methods vendor_string, product_string, and
-    version_string_with_package).
+    extracting data from the given version object.
 
-    :param version_object: the version information object
+    The version object may be either:
+
+    * a :class:`str`, which is used as the version.
+    * an object following the general format defined in Nova's version
+      information (i.e. providing any of the methods ``vendor_string``,
+      ``product_string`` and ``version_string_with_package``).
+
+    :param version_obj: the version information object
     """
 
     def __init__(self, version_obj: Any) -> None:
         self.version_obj = version_obj
 
     def __call__(self) -> vm.PackageModel:
+        if isinstance(self.version_obj, str):
+            return vm.PackageModel(None, None, self.version_obj)
+
         if hasattr(self.version_obj, "vendor_string"):
             vendor_string = self.version_obj.vendor_string()
         else:
